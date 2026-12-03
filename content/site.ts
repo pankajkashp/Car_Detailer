@@ -46,8 +46,8 @@ export const preloader = {
 
 export const showroom = {
   headline: ["Armor for", "your paint."],
-  line: "PPF, ceramic coating and paint correction, done in a controlled studio.",
-  scrollHint: "Scroll to enter",
+  line: "Paint protection film, ceramic and correction. Done slow, under studio light.",
+  scrollHint: "Scroll to step inside",
 };
 
 export type SpecRow = { label: string; value: string };
@@ -73,88 +73,89 @@ export const parts: Part[] = [
     id: "hood",
     name: "Hood",
     clip: "hood",
-    copy: "Takes stone chips at speed. The film takes the hit, your paint stays untouched.",
+    copy: "Stone chips at highway speed. The film takes the hit. Your paint never feels it.",
     specs: specTemplate(),
   },
   {
     id: "bumper",
     name: "Front bumper",
     clip: "bumper",
-    copy: "First thing to scrape. Self-healing film closes light scratches by itself.",
+    copy: "First to scrape, first to scuff. Self-healing film closes light scratches on its own.",
     specs: specTemplate(),
   },
   {
     id: "headlights",
     name: "Headlights",
     clip: "headlights",
-    copy: "Stops yellowing and haze. Stays clear.",
+    copy: "No yellowing. No haze. The lights stay as clear as day one.",
     specs: specTemplate(),
   },
   {
     id: "mirrors",
     name: "Mirrors",
     clip: "mirrors",
-    copy: "Small, exposed, always chipped. Cheap to protect.",
+    copy: "Small, exposed, always the first to chip. The cheapest panel to protect.",
     specs: specTemplate(),
   },
   {
     id: "doors",
     name: "Doors",
     clip: "doors",
-    copy: "Door edges and handles collect swirls. Film keeps them smooth.",
+    copy: "Rings, keys, bags. Door edges take it all. Film keeps them smooth.",
     specs: specTemplate(),
   },
   {
     id: "roof",
     name: "Roof",
     clip: "roof",
-    copy: "Sun and bird drops fade paint. Coating makes them wipe off.",
+    copy: "Sun bakes it, birds mark it. Coating makes it wipe clean.",
     specs: specTemplate(),
   },
   {
     id: "rear",
     name: "Rear",
     clip: "rear",
-    copy: "Bumper-lip and trunk edge scratches from loading. Covered.",
+    copy: "Grit off the rear tyres sandblasts the bumper and engine cover. The film takes it.",
     specs: specTemplate(),
   },
 ];
 
 export const partsSection = {
-  title: "Every panel, its own armor.",
-  line: "Scroll to take the car apart. See what hits each panel and what the film does about it.",
-  finale: "Every panel, covered.",
+  title: "Take it apart. Panel by panel.",
+  line: "Every panel takes a different hit. Scroll to see what each one faces, and what stops it.",
+  finale: "Every panel. Covered.",
 };
 
 export const applySection = {
-  title: "How the armor goes on.",
-  line: "Five stages, one controlled bay. No shortcuts between them.",
+  title: "Five stages. Zero shortcuts.",
+  line: "One controlled bay. Every stage finished before the next one starts.",
   steps: [
-    { name: "Decontaminate", line: "Wash, clay and iron remover lift what a normal wash leaves behind." },
-    { name: "Correct", line: "Machine polishing removes swirls so nothing gets sealed under the film." },
-    { name: "Coat", line: "Ceramic bonds to the clear coat and makes water and dirt slide off." },
-    { name: "Film", line: "PPF is cut to each panel and laid edge to edge, wrapped where it can be." },
-    { name: "Reveal", line: "Cured under lights, inspected panel by panel, then handed back." },
+    { name: "Decontaminate", line: "Wash, clay and iron remover. Everything a normal wash leaves behind, gone." },
+    { name: "Correct", line: "Machine polish takes the swirls out. Nothing gets sealed in." },
+    { name: "Coat", line: "Ceramic bonds to the clear coat. Water beads, dirt slides." },
+    { name: "Film", line: "Film cut to every panel, laid edge to edge, wrapped where it can be." },
+    { name: "Reveal", line: "Cured under lights. Inspected panel by panel. Then the keys come back." },
   ],
 };
 
 export const beforeAfter = {
-  title: "Same panel. Before and after.",
-  line: "Drag the line. Left is the paint that came in. Right is the paint that left.",
+  title: "Same panel. Different story.",
+  line: "Drag the line. Left is how it came in. Right is how it left.",
   before: "Before",
   after: "After",
   sliderLabel: "Before and after comparison",
 };
 
 export const materials = {
-  title: "Pick the finish.",
-  line: "Four ways to protect the same paint. Tap one to see it on the car.",
+  title: "Pick your finish.",
+  line: "Four ways to protect one paint. Tap a finish and see it on the car.",
   lensHint: "Move over the panel to see the film",
+  lensHintTouch: "Drag across the panel to see the film",
   items: [
-    { id: "ppf", name: "Clear gloss PPF", line: "Invisible film, full gloss, takes chips and light scratches.", finish: "ppf" },
-    { id: "satin", name: "Satin PPF", line: "Same protection, soft low-sheen look.", finish: "wrap" },
-    { id: "colour", name: "Colour PPF", line: "Changes the colour and protects at the same time.", finish: "wrap" },
-    { id: "ceramic", name: "Ceramic top coat", line: "Hard glossy layer, water beads and slides off.", finish: "ceramic" },
+    { id: "ppf", name: "Clear gloss PPF", line: "Invisible. Full gloss. Takes the chips so the paint does not.", finish: "ppf" },
+    { id: "satin", name: "Satin PPF", line: "All the protection, with a soft satin sheen.", finish: "wrap" },
+    { id: "colour", name: "Colour PPF", line: "A new colour with the same armor underneath.", finish: "wrap" },
+    { id: "ceramic", name: "Ceramic top coat", line: "A hard glass-like layer. Water beads and runs off.", finish: "ceramic" },
   ],
 };
 
@@ -166,8 +167,8 @@ export const finishes = [
 ] as const;
 
 export const studio = {
-  title: "Turn it. Change it.",
-  line: "Drag to rotate. Pick a finish to see the same car after the studio.",
+  title: "Spin it. Change it.",
+  line: "Drag to turn the car. Pick a finish and see how it leaves the studio.",
   dragHint: "Drag to rotate",
 };
 
@@ -225,7 +226,7 @@ export const faq = [
 
 export const location = {
   title: "Visit the studio.",
-  line: "Inspections by appointment. Drive in, see the bay, see your paint under the lights.",
+  line: "By appointment. Drive in, see the bay, see your paint under the lights.",
   mapsLabel: "Open in Google Maps",
 };
 

@@ -36,7 +36,7 @@ Copy (what hits it, what the film does, one result):
 - Mirrors: "Small, exposed, always chipped. Cheap to protect."
 - Doors: "Door edges and handles collect swirls. Film keeps them smooth."
 - Roof: "Sun and bird drops fade paint. Coating makes them wipe off."
-- Rear: "Bumper-lip and trunk edge scratches from loading. Covered."
+- Rear: "Bumper lip and engine-cover edges take grit and scratches. Covered."
 
 Spec box fields (placeholders, user fills): THICKNESS [THICKNESS], GSM [GSM], WARRANTY [WARRANTY YEARS], FINISH [FINISH], SELF-HEALING [YES/NO].
 

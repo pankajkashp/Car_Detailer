@@ -21,7 +21,7 @@ Rules:
 - Display: Syne 700 / 800, uppercase, tracking -0.02em, line height 0.95
 - Body: Manrope 400 / 500 / 600, line height 1.6, max 65ch
 - Labels, specs, numbers: JetBrains Mono 400 / 500, uppercase, tracking 0.14em
-- Scale (clamp): h1 clamp(3rem, 9vw, 8.5rem); h2 clamp(2rem, 5vw, 4.5rem); h3 clamp(1.25rem, 2vw, 1.75rem); body 1rem-1.125rem; label 0.75rem
+- Scale (clamp): h1 clamp(3rem, 9vw, 8.5rem); h2 clamp(2rem, 5vw, 4.5rem); h2s clamp(2rem, 3.6vw, 3.5rem) for S2 part names beside the car; h3 clamp(1.25rem, 2vw, 1.75rem); body 1rem-1.125rem; label 0.75rem
 - next/font, display swap, latin subset
 
 ## Spacing and shape
@@ -45,14 +45,15 @@ Rules:
 ## Component specs
 
 ### Preloader (S0)
-- Full screen ink. Wheel image centred, 160px desktop / 120px mobile, spins
-- Fire: canvas particles leaving the wheel's right edge, fire gradient, additive blend, ~120 particles desktop, ~60 mobile
+- Full screen ink. Wheel image centred, 240px desktop / 168px mobile. Enters with a scale-in and spins up
+- Fire: canvas particles around the whole rim, thrown off with the spin and rising, fire gradient, additive blend, ~240 particles desktop, ~120 mobile. Ignites gradually
 - Mono % under the wheel in bone
 - Exit: wheel scales up (power3.in, 0.8s) until it covers the viewport, then the page is revealed through it (clip-path circle)
 - Hard cap: exits by 2.5s even if frames are still loading (poster frame shown)
 
 ### Spec box (S2)
-- graphite panel, 1px line border, 2px radius, 280px wide desktop, full width mobile
+- Desktop: clear-film panel over the car (bone 4% fill, backdrop blur, bone 15% hairline, a light sheen line on top and one light sweep when it enters). It reads as a layer of film, the only glass surface on the site. Bottom-left, above the rail. Mobile: graphite panel
+- 1px border, 2px radius, 280px wide desktop, full width mobile
 - Header row: part index "03 / 07" in steel mono, part name in bone mono
 - Rows: label left (steel mono 0.75rem), value right (bone mono 0.875rem), 1px line divider between rows
 - Placeholder values shown in steel inside square brackets until filled

@@ -9,25 +9,30 @@ const OUT_FRAMES = join(ROOT, "public", "frames");
 const OUT_IMG = join(ROOT, "public", "img");
 
 const WIDTH = { desktop: 1280, mobile: 720 };
-const QUALITY = 70;
+const DERIVED_MOBILE_WIDTH = 640;
+const SCENE_WIDTH = { hood: 1088, bumper: 1088, headlights: 1088, mirrors: 1088, doors: 1088, roof: 1088, rear: 1088, explode: 1088, apply: 880 };
+const QUALITY = { desktop: 60, mobile: 58 };
 
 const COUNTS = {
-  showroom: { desktop: 120, mobile: 90 },
-  hood: 28,
-  bumper: 28,
-  headlights: 28,
-  mirrors: 28,
-  doors: 28,
-  roof: 28,
-  rear: 36,
-  explode: 40,
-  apply: 72,
+  showroom: { desktop: 96, mobile: 84 },
+  hood: 18,
+  bumper: 18,
+  headlights: 18,
+  mirrors: 18,
+  doors: 18,
+  roof: 18,
+  rear: 26,
+  explode: 28,
+  apply: 32,
   studio_bare: 48,
   studio_ceramic: 48,
   studio_ppf: 48,
   studio_wrap: 48,
 };
 const DEFAULT_COUNT = 48;
+
+const TRIM = { hood: 4.9, bumper: 5.35, headlights: 5.35, mirrors: 5.35, doors: 5.35, roof: 5.6, explode: 5.35 };
+const MOBILE_FROM_DESKTOP = new Set(["hood", "bumper", "headlights", "mirrors", "doors", "roof", "rear", "explode", "apply"]);
 
 const STILLS = /^(wheel|before|after|studio_(bare|ceramic|ppf|wrap)|process_0[1-5]|car_hero(_m)?)$/;
 const STILL_WIDTH = { wheel: 640, default: 1600 };
@@ -64,26 +69,28 @@ function countFor(scene, variant) {
   return typeof c === "number" ? c : c[variant];
 }
 
-function convertVideo(file) {
+function convertVideo(file, forced) {
   const stem = basename(file, extname(file));
-  const variant = stem.endsWith("_m") ? "mobile" : "desktop";
-  const scene = variant === "mobile" ? stem.slice(0, -2) : stem;
-  const count = countFor(scene, variant);
-  const width = WIDTH[variant];
+  const variant = forced ?? (stem.endsWith("_m") ? "mobile" : "desktop");
+  const scene = stem.endsWith("_m") ? stem.slice(0, -2) : stem;
+  const count = countFor(scene, forced ? "desktop" : variant);
+  const width = forced ? DERIVED_MOBILE_WIDTH : variant === "desktop" ? (SCENE_WIDTH[scene] ?? WIDTH.desktop) : WIDTH.mobile;
   const info = probe(file);
+  const duration = Math.min(info.duration, TRIM[scene] ?? info.duration);
   const height = Math.round((info.height / info.width) * width / 2) * 2;
   const out = join(OUT_FRAMES, scene, variant);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  const fps = (count / info.duration).toFixed(4);
+  const fps = (count / duration).toFixed(4);
   execFileSync(ffmpeg, [
     "-hide_banner", "-loglevel", "error", "-y",
     "-i", file,
+    "-t", duration.toFixed(3),
     "-vf", `fps=${fps},scale=${width}:${height}:flags=lanczos`,
     "-frames:v", String(count),
     "-an",
     "-c:v", "libwebp",
-    "-quality", String(QUALITY),
+    "-quality", String(QUALITY[variant]),
     "-compression_level", "6",
     join(out, "f_%03d.webp"),
   ]);
@@ -127,6 +134,13 @@ for (const f of videos) {
   const r = convertVideo(f);
   console.log(`${r.frames} frames, ${(r.bytes / 1024 / 1024).toFixed(2)} MB`);
   results.push(r);
+  const stem = basename(f, extname(f));
+  if (MOBILE_FROM_DESKTOP.has(stem)) {
+    process.stdout.write(`frames  ${relative(ROOT, f)} (mobile) ... `);
+    const m = convertVideo(f, "mobile");
+    console.log(`${m.frames} frames, ${(m.bytes / 1024 / 1024).toFixed(2)} MB`);
+    results.push(m);
+  }
 }
 for (const f of stills) {
   process.stdout.write(`still   ${relative(ROOT, f)} ... `);

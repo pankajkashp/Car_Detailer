@@ -60,7 +60,7 @@ All images are Nano Banana edits of `car_hero.png`. Start every prompt with: "Sa
 | `part_mirrors.png` | The near side mirror is detached and floats about 30 cm outward from the door. Camera slightly closer to the mirror. |
 | `part_doors.png` | The near door is detached and has moved about 50 cm outward sideways, parallel to the car. |
 | `part_roof.png` | The roof panel is detached and floats about 40 cm above the car. |
-| `part_rear.png` | Camera has moved around to a rear three-quarter view at the same height. The rear bumper and trunk lid are detached and have pulled about 40 cm back from the car. |
+| `part_rear.png` | Camera has moved around to a rear three-quarter view at the same height. The rear bumper and the rear engine cover are detached and have pulled about 40 cm back from the car. |
 | `car_exploded.png` | Technical exploded view: hood, front bumper, headlights, mirrors, doors, roof, trunk lid and rear bumper all detached and floating evenly spaced around the car body, same camera. |
 
 | Video (Frames to Video, start = `car_hero.png`) | End | Prompt |

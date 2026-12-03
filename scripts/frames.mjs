@@ -1,0 +1,160 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, extname, join, relative } from "node:path";
+import ffmpeg from "ffmpeg-static";
+
+const ROOT = process.cwd();
+const RAW = join(ROOT, "raw");
+const OUT_FRAMES = join(ROOT, "public", "frames");
+const OUT_IMG = join(ROOT, "public", "img");
+
+const WIDTH = { desktop: 1280, mobile: 720 };
+const QUALITY = 70;
+
+const COUNTS = {
+  showroom: { desktop: 120, mobile: 90 },
+  hood: 28,
+  bumper: 28,
+  headlights: 28,
+  mirrors: 28,
+  doors: 28,
+  roof: 28,
+  rear: 36,
+  explode: 40,
+  apply: 72,
+  studio_bare: 48,
+  studio_ceramic: 48,
+  studio_ppf: 48,
+  studio_wrap: 48,
+};
+const DEFAULT_COUNT = 48;
+
+const STILLS = /^(wheel|before|after|studio_(bare|ceramic|ppf|wrap)|process_0[1-5]|car_hero(_m)?)$/;
+const STILL_WIDTH = { wheel: 640, default: 1600 };
+
+const filter = process.argv[2];
+
+function walk(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+function probe(file) {
+  const r = spawnSync(ffmpeg, ["-hide_banner", "-i", file], { encoding: "utf8" });
+  const text = r.stderr || "";
+  const d = text.match(/Duration: (\d+):(\d+):([\d.]+)/);
+  const s = text.match(/Video:.*?(\d{2,5})x(\d{2,5})/);
+  if (!d || !s) throw new Error(`Cannot read ${file}`);
+  return {
+    duration: +d[1] * 3600 + +d[2] * 60 + +d[3],
+    width: +s[1],
+    height: +s[2],
+  };
+}
+
+function dirBytes(dir) {
+  return readdirSync(dir).reduce((sum, f) => sum + statSync(join(dir, f)).size, 0);
+}
+
+function countFor(scene, variant) {
+  const c = COUNTS[scene] ?? DEFAULT_COUNT;
+  return typeof c === "number" ? c : c[variant];
+}
+
+function convertVideo(file) {
+  const stem = basename(file, extname(file));
+  const variant = stem.endsWith("_m") ? "mobile" : "desktop";
+  const scene = variant === "mobile" ? stem.slice(0, -2) : stem;
+  const count = countFor(scene, variant);
+  const width = WIDTH[variant];
+  const info = probe(file);
+  const height = Math.round((info.height / info.width) * width / 2) * 2;
+  const out = join(OUT_FRAMES, scene, variant);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const fps = (count / info.duration).toFixed(4);
+  execFileSync(ffmpeg, [
+    "-hide_banner", "-loglevel", "error", "-y",
+    "-i", file,
+    "-vf", `fps=${fps},scale=${width}:${height}:flags=lanczos`,
+    "-frames:v", String(count),
+    "-an",
+    "-c:v", "libwebp",
+    "-quality", String(QUALITY),
+    "-compression_level", "6",
+    join(out, "f_%03d.webp"),
+  ]);
+  const frames = readdirSync(out).filter((f) => f.endsWith(".webp")).length;
+  const bytes = dirBytes(out);
+  writeFileSync(
+    join(out, "manifest.json"),
+    JSON.stringify({ scene, variant, count: frames, width, height, pad: 3, ext: "webp", bytes }, null, 2),
+  );
+  return { name: `${scene}/${variant}`, frames, bytes };
+}
+
+function convertStill(file) {
+  const stem = basename(file, extname(file));
+  const width = STILL_WIDTH[stem] ?? STILL_WIDTH.default;
+  mkdirSync(OUT_IMG, { recursive: true });
+  const target = join(OUT_IMG, `${stem}.webp`);
+  execFileSync(ffmpeg, [
+    "-hide_banner", "-loglevel", "error", "-y",
+    "-i", file,
+    "-vf", `scale='min(${width},iw)':-2:flags=lanczos`,
+    "-c:v", "libwebp",
+    "-quality", "78",
+    target,
+  ]);
+  return { name: `img/${stem}.webp`, frames: 1, bytes: statSync(target).size };
+}
+
+const files = walk(RAW).filter((f) => !filter || relative(RAW, f).includes(filter));
+const videos = files.filter((f) => /\.(mp4|mov|webm)$/i.test(f));
+const stills = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f) && STILLS.test(basename(f, extname(f))));
+
+if (!videos.length && !stills.length) {
+  console.log(`Nothing to convert in raw/${filter ? ` matching "${filter}"` : ""}.`);
+  process.exit(0);
+}
+
+const results = [];
+for (const f of videos) {
+  process.stdout.write(`frames  ${relative(ROOT, f)} ... `);
+  const r = convertVideo(f);
+  console.log(`${r.frames} frames, ${(r.bytes / 1024 / 1024).toFixed(2)} MB`);
+  results.push(r);
+}
+for (const f of stills) {
+  process.stdout.write(`still   ${relative(ROOT, f)} ... `);
+  const r = convertStill(f);
+  console.log(`${(r.bytes / 1024).toFixed(0)} KB`);
+  results.push(r);
+}
+
+const total = (variant) =>
+  existsSync(OUT_FRAMES)
+    ? readdirSync(OUT_FRAMES)
+        .filter((s) => !s.startsWith("studio_"))
+        .map((s) => join(OUT_FRAMES, s, variant))
+        .filter(existsSync)
+        .reduce((sum, d) => sum + dirBytes(d), 0)
+    : 0;
+const studio = existsSync(OUT_FRAMES)
+  ? readdirSync(OUT_FRAMES)
+      .filter((s) => s.startsWith("studio_"))
+      .map((s) => join(OUT_FRAMES, s, "desktop"))
+      .filter(existsSync)
+      .reduce((sum, d) => sum + dirBytes(d), 0)
+  : 0;
+
+const mb = (b) => (b / 1024 / 1024).toFixed(2);
+const desk = total("desktop");
+const mob = total("mobile");
+console.log("");
+console.log(`main scroll desktop ${mb(desk)} MB / 10 MB${desk > 10 * 1048576 ? "  OVER BUDGET" : ""}`);
+console.log(`main scroll mobile  ${mb(mob)} MB / 6 MB${mob > 6 * 1048576 ? "  OVER BUDGET" : ""}`);
+console.log(`studio (lazy)       ${mb(studio)} MB / 4 MB${studio > 4 * 1048576 ? "  OVER BUDGET" : ""}`);

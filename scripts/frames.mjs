@@ -10,7 +10,7 @@ const OUT_IMG = join(ROOT, "public", "img");
 
 const WIDTH = { desktop: 1280, mobile: 720 };
 const DERIVED_MOBILE_WIDTH = 640;
-const SCENE_WIDTH = { hood: 1088, bumper: 1088, headlights: 1088, mirrors: 1088, doors: 1088, roof: 1088, rear: 1088, explode: 1088, apply: 880 };
+const SCENE_WIDTH = { hood: 1088, bumper: 1088, headlights: 1088, mirrors: 1088, doors: 1088, roof: 1088, rear: 1088, explode: 1088, apply: 880, studio_bare: 1120, studio_ceramic: 1120, studio_ppf: 1120, studio_wrap: 1120, studio_tour_1: 1280, studio_tour_2: 1280 };
 const QUALITY = { desktop: 60, mobile: 58 };
 
 const COUNTS = {
@@ -24,15 +24,17 @@ const COUNTS = {
   rear: 26,
   explode: 28,
   apply: 32,
-  studio_bare: 48,
-  studio_ceramic: 48,
-  studio_ppf: 48,
-  studio_wrap: 48,
+  studio_bare: 30,
+  studio_ceramic: 30,
+  studio_ppf: 30,
+  studio_wrap: 30,
+  studio_tour_1: 56,
+  studio_tour_2: 48,
 };
 const DEFAULT_COUNT = 48;
 
-const TRIM = { hood: 4.9, bumper: 5.35, headlights: 5.35, mirrors: 5.35, doors: 5.35, roof: 5.6, explode: 5.35 };
-const MOBILE_FROM_DESKTOP = new Set(["hood", "bumper", "headlights", "mirrors", "doors", "roof", "rear", "explode", "apply"]);
+const TRIM = { hood: 4.9, bumper: 5.35, headlights: 5.35, mirrors: 5.35, doors: 5.35, roof: 5.6, explode: 5.35, studio_bare: 3.6, studio_ceramic: 2.3, studio_ppf: 2.8, studio_wrap: 2.5, studio_tour_1: 5.35 };
+const MOBILE_FROM_DESKTOP = new Set(["hood", "bumper", "headlights", "mirrors", "doors", "roof", "rear", "explode", "apply", "studio_bare", "studio_ceramic", "studio_ppf", "studio_wrap", "studio_tour_1", "studio_tour_2"]);
 
 const STILLS = /^(wheel|before|after|studio_(bare|ceramic|ppf|wrap)|process_0[1-5]|car_hero(_m)?)$/;
 const STILL_WIDTH = { wheel: 640, default: 1600 };
@@ -119,7 +121,7 @@ function convertStill(file) {
   return { name: `img/${stem}.webp`, frames: 1, bytes: statSync(target).size };
 }
 
-const files = walk(RAW).filter((f) => !filter || relative(RAW, f).includes(filter));
+const files = walk(RAW).filter((f) => !basename(f).startsWith("_") && (!filter || relative(RAW, f).includes(filter)));
 const videos = files.filter((f) => /\.(mp4|mov|webm)$/i.test(f));
 const stills = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f) && STILLS.test(basename(f, extname(f))));
 

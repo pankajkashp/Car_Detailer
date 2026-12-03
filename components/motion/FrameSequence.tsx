@@ -9,6 +9,7 @@ import {
   resolveManifest,
   type FrameManifest,
 } from "@/lib/frames";
+import AssetImage from "@/components/ui/AssetImage";
 
 export type FrameSequenceHandle = {
   setProgress: (p: number) => void;
@@ -23,6 +24,7 @@ type Props = {
   eager?: boolean;
   className?: string;
   label?: string;
+  poster?: string;
   ref?: Ref<FrameSequenceHandle>;
 };
 
@@ -37,6 +39,7 @@ export default function FrameSequence({
   eager = false,
   className = "",
   label,
+  poster,
   ref,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -68,7 +71,30 @@ export default function FrameSequence({
     drawnRef.current = i;
   };
 
+  const fitCanvas = () => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+    const r = wrap.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const m = manifestRef.current;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (m) {
+      const rx = m.width / r.width;
+      const ry = m.height / r.height;
+      dpr = Math.min(dpr, Math.max(1, 1.15 * (fit === "cover" ? Math.min(rx, ry) : Math.max(rx, ry))));
+    }
+    const w = Math.round(r.width * dpr);
+    const h = Math.round(r.height * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    draw(true);
+  };
+
   const redraw = useEffectEvent((force: boolean) => draw(force));
+  const refit = useEffectEvent(() => fitCanvas());
 
   useImperativeHandle(ref, () => ({
     setProgress(p: number) {
@@ -80,18 +106,10 @@ export default function FrameSequence({
 
   useEffect(() => {
     const wrap = wrapRef.current;
-    const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const r = wrap.getBoundingClientRect();
-      canvas.width = Math.round(r.width * dpr);
-      canvas.height = Math.round(r.height * dpr);
-      redraw(true);
-    };
-    const ro = new ResizeObserver(resize);
+    if (!wrap) return;
+    const ro = new ResizeObserver(() => refit());
     ro.observe(wrap);
-    resize();
+    refit();
     return () => ro.disconnect();
   }, []);
 
@@ -110,6 +128,7 @@ export default function FrameSequence({
       }
       manifestRef.current = m;
       framesRef.current = new Array(m.count);
+      refit();
       const reduced = prefersReducedMotion();
       const order = reduced ? [m.count - 1] : Array.from({ length: m.count }, (_, i) => i);
       if (reduced) progressRef.current = 1;
@@ -164,7 +183,13 @@ export default function FrameSequence({
         aria-label={label ?? scene}
         className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${state === "ready" ? "opacity-100" : "opacity-0"}`}
       />
-      {state === "missing" && (
+      {state === "missing" && poster && (
+        <>
+          <AssetImage src={poster} alt={label ?? scene} expected={expected} sizes="100vw" />
+          <span className="text-label absolute top-4 right-4 bg-ink/70 px-2 py-1 text-steel">Video pending: {expected}</span>
+        </>
+      )}
+      {state === "missing" && !poster && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 border border-line p-6 text-center">
           <span className="text-label text-steel">Waiting for asset</span>
           <span className="text-spec text-bone">{expected}</span>

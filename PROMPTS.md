@@ -99,20 +99,18 @@ Make AFTER first, then edit it into BEFORE so the crop is identical.
 | `before.png` | Edit of after.png. Same image, same crop. Paint is now dull and hazy with circular swirl marks, fine scratches, a few small stone chips, flat blurry reflections. |
 
 ### 7. S7 Studio finishes → `raw/s7_studio/`
-First image, then three edits of it (same pose = clean wipe between finishes).
+The four `studio_*.png` stills are done (Materials uses them). The S7 scene is a camera tour with two cars: Gloss and Matte. No 360 needed.
+
 | File | Prompt |
 |---|---|
-| `studio_bare.png` | [Art direction]. The coupe on a dark round turntable platform in an empty black studio, front three-quarter view at eye level, car centred with generous space on all sides, paint slightly dull with faint swirls. |
-| `studio_ceramic.png` | Edit of studio_bare.png. Same image. Paint is deep wet-look gloss with tight water beads on the hood and roof. |
-| `studio_ppf.png` | Edit of studio_bare.png. Same image. Paint is flawless high gloss, crisp mirror reflections, perfectly smooth like glass. |
-| `studio_wrap.png` | Edit of studio_bare.png. Same image. The car is wrapped in satin cement grey, soft low-sheen finish, black trim unchanged. |
+| `tour_wide.png` | Upload car_hero.png and studio_bare.png as reference. [Art direction]. High wide shot of a dark detailing studio at night. Two identical unbranded two-door coupes, the same car as the reference, parked side by side with generous space between them on two round dark turntable platforms, each under its own soft overhead light pool. Left car: deep mirror gloss black paint, crisp reflections. Right car: wrapped in satin matte cement grey, soft low sheen. Polished dark concrete floor, single red rim light from the left, light haze. Camera high and far, looking down about 25 degrees. No logos, no text, no signs, no posters. |
+| `tour_gloss.png` | Edit of tour_wide.png. Same scene, same two cars, same lighting. The camera is now low and close to the left gloss car, front three-quarter view at headlight height, the car fills about 60% of the frame, the matte car softly visible in the background on the right. |
+| `tour_matte.png` | Edit of tour_wide.png. Same scene, same two cars, same lighting. The camera is now low and close to the right matte car, front three-quarter view at headlight height, the car fills about 60% of the frame, the gloss car softly visible in the background on the left. |
 
-| Video | Start and End | Prompt |
+| Video | Start → End | Prompt |
 |---|---|---|
-| `studio_bare.mp4` | studio_bare.png (both) | The turntable slowly rotates the car one full 360 degrees at constant speed. Camera completely locked, lighting fixed, the car shape never changes, ends exactly at the starting pose. |
-| `studio_ceramic.mp4` | studio_ceramic.png (both) | Same prompt. |
-| `studio_ppf.mp4` | studio_ppf.png (both) | Same prompt. |
-| `studio_wrap.mp4` | studio_wrap.png (both) | Same prompt. |
+| `studio_tour_1.mp4` | tour_wide → tour_gloss | The camera cranes down from the high wide shot and glides smoothly toward the gloss car, slowly arcing to its front three-quarter view. One continuous move, constant speed, no cuts, the cars never change shape, no text. |
+| `studio_tour_2.mp4` | tour_gloss → tour_matte | The camera dollies smoothly sideways from the gloss car to the matte car at the same height, ending on its front three-quarter view. One continuous move, constant speed, no cuts, the cars never change, no text. |
 
 ### 8. S6 Second car → `raw/s6_car2/` (only if time)
 Later. Light pearl white coupe with ceramic. Prompts will be added if we get there.

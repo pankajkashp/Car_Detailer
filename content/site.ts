@@ -167,9 +167,37 @@ export const finishes = [
 ] as const;
 
 export const studio = {
-  title: "Spin it. Change it.",
-  line: "Drag to turn the car. Pick a finish and see how it leaves the studio.",
-  dragHint: "Drag to rotate",
+  title: "Two finishes. One armor.",
+  line: "Walk the studio. Gloss or matte, the protection underneath is the same.",
+  hint: "Scroll to walk the studio",
+  stops: [
+    {
+      id: "gloss",
+      name: "Gloss",
+      clip: "studio_tour_1",
+      poster: "/img/studio_ppf.webp",
+      line: "Mirror-deep shine. Every reflection sharp, every panel sealed.",
+      specs: [
+        { label: "Layer", value: "[CERAMIC / CLEAR PPF]" },
+        { label: "Sheen", value: "High gloss" },
+        { label: "Warranty", value: "[WARRANTY YEARS]" },
+        { label: "Care", value: "[CARE NOTE]" },
+      ],
+    },
+    {
+      id: "matte",
+      name: "Matte",
+      clip: "studio_tour_2",
+      poster: "/img/studio_wrap.webp",
+      line: "Satin film, zero glare. Quiet on the outside, armor underneath.",
+      specs: [
+        { label: "Layer", value: "[SATIN PPF / WRAP]" },
+        { label: "Sheen", value: "Satin" },
+        { label: "Warranty", value: "[WARRANTY YEARS]" },
+        { label: "Care", value: "[CARE NOTE]" },
+      ],
+    },
+  ],
 };
 
 export const packages = {

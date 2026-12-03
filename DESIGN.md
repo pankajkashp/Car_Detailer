@@ -70,10 +70,12 @@ Rules:
 - 160px circle, 1px bone ring, shows `after.png` clipped to the ring over `before.png`
 - Follows the cursor with a light lerp (0.15). Touch: drag. Hidden when reduced motion, static split shown instead
 
-### Studio option bar (S7)
-- Bottom of the pinned stage, mono labels, active option in bone with a signal underline, others steel
-- Wipe: vertical, left to right, 0.7s power2.inOut
-- 48px tap targets, keyboard left/right moves options
+### Studio tour (S7)
+- Pinned camera tour through a dark studio with two cars: Gloss, then Matte. Clip 1 wide to gloss car, hold, clip 2 gloss car to matte car, hold
+- At each hold a card enters bottom-left: index, finish name (h2s), one line, clear-film spec box with one light sweep
+- Bottom chapter bar: Gloss / Matte with a progress line, active in bone with signal fill, click scrolls to that hold. 48px tap targets
+- Mobile: 16:9 frames under the heading, card below, chapter bar above the sticky CTA bar
+- Reduced motion: no pin, chapter bar switches cars instantly
 
 ### Location block (S9 for now)
 - Address, hours in mono, "Open in Google Maps" text link. No embedded map in v1

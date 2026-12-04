@@ -5,7 +5,7 @@ export const brand = {
   full: "NOIR&GLOSS Detail Studio",
   tagline: "Armor for your paint.",
   description:
-    "PPF, ceramic coating and paint correction, done in a controlled studio.",
+    "Paint protection film (PPF), ceramic coating and paint correction in a controlled detailing studio. Book an inspection or ask for a price on WhatsApp.",
   year: "2026",
 };
 
@@ -13,7 +13,6 @@ export const contact = {
   phone: "+910000000000",
   phoneDisplay: "+91 00000 00000",
   whatsapp: "910000000000",
-  email: "studio@example.com",
   address: "[STUDIO ADDRESS]",
   city: "[CITY]",
   hours: [
@@ -37,11 +36,6 @@ export const cta = {
   book: "Book inspection",
   call: "Call",
   whatsapp: "WhatsApp",
-  estimate: "Get an estimate",
-};
-
-export const preloader = {
-  label: "Warming up the studio",
 };
 
 export const showroom = {
@@ -159,17 +153,11 @@ export const materials = {
   ],
 };
 
-export const finishes = [
-  { id: "bare", name: "Bare paint", clip: "studio_bare" },
-  { id: "ceramic", name: "Ceramic", clip: "studio_ceramic" },
-  { id: "ppf", name: "PPF", clip: "studio_ppf" },
-  { id: "wrap", name: "Colour wrap", clip: "studio_wrap" },
-] as const;
-
 export const studio = {
   title: "Two finishes. One armor.",
-  line: "Walk the studio. Gloss or matte, the protection underneath is the same.",
-  hint: "Scroll to walk the studio",
+  line: "Point at a car to walk up to it. Gloss or matte, the protection underneath is the same.",
+  hint: "Move your cursor to a car",
+  hintTouch: "Tap a car to step closer",
   stops: [
     {
       id: "gloss",
@@ -241,11 +229,31 @@ export const booking = {
   sizes: ["Hatchback", "Sedan", "SUV"],
   services: ["Gloss Care", "Ceramic 9H", "PPF Shield", "Colour wrap", "Not sure yet"],
   submit: { book: "Send on WhatsApp", estimate: "Ask for a price" },
+  fields: {
+    name: "Your name",
+    phone: "Phone",
+    car: "Car model",
+    size: "Car size",
+    service: "Service",
+    date: "Preferred date",
+    notes: "Anything we should know",
+  },
+  optional: "Optional",
+  required: "Required",
+  carHint: "Make, model and year",
+  sent: "WhatsApp opened in a new tab with your message. Send it there and we will reply.",
+  whatsappLabel: "Chat on WhatsApp",
+  pick: "Book this",
+};
+
+export const faqSection = {
+  title: "Before you ask.",
+  line: "The questions every owner asks at the first inspection.",
 };
 
 export const faq = [
   { q: "Ceramic or PPF, which one do I need?", a: "Ceramic makes paint glossy and easy to clean. PPF is a physical film that takes chips and scratches. Many owners do PPF on the front and ceramic on the rest." },
-  { q: "How long does it take?", a: "Gloss Care takes a day. Ceramic takes two to three days. Full PPF takes four to six days." },
+  { q: "How long does it take?", a: "Gloss Care: [DAYS]. Ceramic 9H: [DAYS]. Full PPF: [DAYS]. The exact time is confirmed at the inspection." },
   { q: "How do I wash it after?", a: "Wait a week, then a two-bucket hand wash with pH neutral shampoo. No automatic brush washes." },
   { q: "What if the film gets scratched?", a: "Light scratches close with heat from the sun or warm water. Deeper damage on one panel can be replaced on its own." },
   { q: "Does the price change with car size?", a: "Yes. Hatchbacks, sedans and SUVs have different panel areas, so the quote depends on the car and the paint condition." },

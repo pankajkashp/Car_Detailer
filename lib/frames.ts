@@ -1,4 +1,4 @@
-export type FrameVariant = "desktop" | "mobile";
+type FrameVariant = "desktop" | "mobile";
 
 export type FrameManifest = {
   scene: string;
@@ -17,7 +17,7 @@ export function frameUrl(m: FrameManifest, index: number) {
   return `/frames/${m.scene}/${m.variant}/f_${n}.${m.ext}`;
 }
 
-export function loadManifest(scene: string, variant: FrameVariant) {
+function loadManifest(scene: string, variant: FrameVariant) {
   const key = `${scene}/${variant}`;
   const hit = manifestCache.get(key);
   if (hit) return hit;

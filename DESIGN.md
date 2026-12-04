@@ -21,7 +21,7 @@ Rules:
 - Display: Syne 700 / 800, uppercase, tracking -0.02em, line height 0.95
 - Body: Manrope 400 / 500 / 600, line height 1.6, max 65ch
 - Labels, specs, numbers: JetBrains Mono 400 / 500, uppercase, tracking 0.14em
-- Scale (clamp): h1 clamp(3rem, 9vw, 8.5rem); h2 clamp(2rem, 5vw, 4.5rem); h2s clamp(2rem, 3.6vw, 3.5rem) for S2 part names beside the car; h3 clamp(1.25rem, 2vw, 1.75rem); body 1rem-1.125rem; label 0.75rem
+- Scale (clamp): h1 clamp(3rem, 9vw, 8.5rem); h2 clamp(1.75rem, 5vw, 4.5rem); h2s clamp(2rem, 3.6vw, 3.5rem) for S2 part names beside the car; h3 clamp(1.25rem, 2vw, 1.75rem); body 1rem-1.125rem; label 0.75rem
 - next/font, display swap, latin subset
 
 ## Spacing and shape
@@ -70,12 +70,12 @@ Rules:
 - 160px circle, 1px bone ring, shows `after.png` clipped to the ring over `before.png`
 - Follows the cursor with a light lerp (0.15). Touch: drag. Hidden when reduced motion, static split shown instead
 
-### Studio tour (S7)
-- Pinned camera tour through a dark studio with two cars: Gloss, then Matte. Clip 1 wide to gloss car, hold, clip 2 gloss car to matte car, hold
-- At each hold a card enters bottom-left: index, finish name (h2s), one line, clear-film spec box with one light sweep
-- Bottom chapter bar: Gloss / Matte with a progress line, active in bone with signal fill, click scrolls to that hold. 48px tap targets
-- Mobile: 16:9 frames under the heading, card below, chapter bar above the sticky CTA bar
-- Reduced motion: no pin, chapter bar switches cars instantly
+### Studio (S7)
+- Not pinned. A 16:9 stage opens on a wide shot of two cars: Gloss (left) and Matte (right). Small hint on top: "Move your cursor to a car" / "Tap a car to step closer"
+- Cursor over a car plays only that car's clip, the camera walks up to it. Leaving or moving to the other car walks back to the wide shot first, then to the other car
+- On arrival a card enters bottom-left: index, finish name (h2s), one line, clear-film spec box with one light sweep. Mobile: the card text sits under the stage
+- Gloss / Matte buttons under the stage do the same for touch and keyboard, active one in bone with a signal underline. 48px tap targets
+- Reduced motion: cuts straight to the car, no walk
 
 ### Location block (S9 for now)
 - Address, hours in mono, "Open in Google Maps" text link. No embedded map in v1

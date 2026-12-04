@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { frameUrl, isMobileViewport, loadImage, prefersReducedMotion, resolveManifest } from "@/lib/frames";
-import { markReady } from "@/lib/ready";
+import { markExit, markReady } from "@/lib/ready";
 
 const MIN_MS = 1300;
 const CAP_MS = 1550;
@@ -92,12 +92,13 @@ export default function Preloader() {
 
     const spin = reduced ? null : gsap.to(wheel, { rotation: -360, duration: 0.8, ease: "none", repeat: -1 });
     if (reduced) {
-      gsap.set([wheel, pct], { opacity: 1 });
+      gsap.set(wheel, { scale: 1 });
+      gsap.set(pct, { opacity: 1 });
     } else if (spin) {
       spin.timeScale(0.15);
       gsap
         .timeline()
-        .fromTo(wheel, { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 0)
+        .fromTo(wheel, { scale: 0.72 }, { scale: 1, duration: 0.8, ease: "power3.out" }, 0)
         .to(spin, { timeScale: 1, duration: 1, ease: "power2.in" }, 0)
         .to(heat, { v: 1, duration: 0.9, ease: "power2.in" }, 0.15)
         .fromTo(pct, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power3.out" }, 0.3);
@@ -128,6 +129,7 @@ export default function Preloader() {
     const exit = () => {
       exiting = true;
       emitting = false;
+      markExit();
       num.textContent = "100";
       if (reduced) {
         finish();
@@ -226,14 +228,11 @@ export default function Preloader() {
       aria-valuenow={0}
       className="reveal-mask fixed inset-0 z-60 bg-ink"
     >
-      <noscript>
-        <style>{"[data-preloader]{display:none}"}</style>
-      </noscript>
       <span ref={fromRef} className="hidden text-fire-from" />
       <span ref={toRef} className="hidden text-fire-to" />
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
       <div className="absolute top-1/2 left-1/2 size-42 -translate-1/2 md:size-60">
-        <div ref={wheelRef} className="size-full opacity-0 will-change-transform">
+        <div ref={wheelRef} className="size-full scale-[0.72] will-change-transform">
           <Image src="/img/wheel.webp" alt="" width={240} height={240} sizes="(min-width: 768px) 240px, 168px" preload className="size-full" />
         </div>
       </div>

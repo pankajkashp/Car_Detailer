@@ -1,3 +1,4 @@
+import PackagePick from "@/components/ui/PackagePick";
 import SectionHead from "@/components/ui/SectionHead";
 import { packages, PLACEHOLDER } from "@/content/site";
 
@@ -33,6 +34,7 @@ export default function Packages() {
                   <dd className="text-spec mt-1 text-steel">{p.warranty === PLACEHOLDER ? "[YEARS]" : p.warranty}</dd>
                 </div>
               </dl>
+              <PackagePick service={p.name} />
             </article>
           ))}
         </div>

@@ -78,12 +78,12 @@ function Lens() {
       aria-hidden
       className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden bg-graphite select-none md:aspect-[21/9] md:cursor-none"
     >
-      <AssetImage src="/img/before.webp" alt="" expected="raw/s4_before_after/before.png" sizes="(min-width: 1024px) 60vw, 100vw" />
+      <AssetImage eager src="/img/before.webp" alt="" expected="raw/s4_before_after/before.png" sizes="(min-width: 1024px) 60vw, 100vw" />
       <div
         ref={afterRef}
         className="absolute inset-0 [clip-path:circle(0px_at_50%_50%)] motion-reduce:[clip-path:inset(0_0_0_50%)]"
       >
-        <AssetImage src="/img/after.webp" alt="" expected="raw/s4_before_after/after.png" sizes="(min-width: 1024px) 60vw, 100vw" />
+        <AssetImage eager src="/img/after.webp" alt="" expected="raw/s4_before_after/after.png" sizes="(min-width: 1024px) 60vw, 100vw" />
       </div>
       <div className="absolute inset-y-0 left-1/2 hidden w-px bg-bone motion-reduce:block" />
       <div ref={ringRef} className="pointer-events-none absolute top-0 left-0 rounded-full border border-bone motion-reduce:hidden" />
@@ -158,6 +158,7 @@ export default function Materials() {
                 style={{ zIndex: i === 0 ? finishes.length : i, clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(0% 100% 0% 0%)" }}
               >
                 <AssetImage
+                  eager
                   src={`/img/studio_${f}.webp`}
                   alt={`The coupe with ${finishName[f].toLowerCase()}`}
                   expected={`raw/s7_studio/studio_${f}.png`}

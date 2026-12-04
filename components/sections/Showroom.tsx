@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import FrameSequence, { type FrameSequenceHandle } from "@/components/motion/FrameSequence";
 import { cta, showroom } from "@/content/site";
 import { isMobileViewport, prefersReducedMotion } from "@/lib/frames";
-import { onReady } from "@/lib/ready";
+import { onExit, onReady } from "@/lib/ready";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,10 +28,13 @@ export default function Showroom() {
     }
 
     let off = () => {};
+    let offExit = () => {};
     const ctx = gsap.context(() => {
       const lines = gsap.utils.toArray<HTMLElement>("[data-line]", section);
-      gsap.set(lines, { yPercent: 110 });
-      gsap.set(rest, { opacity: 0 });
+      offExit = onExit(() => {
+        gsap.set(lines, { yPercent: 110 });
+        gsap.set(rest, { opacity: 0 });
+      });
       off = onReady(() => {
         gsap.to(lines, { yPercent: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" });
         gsap.to(rest, { opacity: 1, duration: 0.6, delay: 0.35, ease: "power3.out" });
@@ -65,6 +68,7 @@ export default function Showroom() {
 
     return () => {
       off();
+      offExit();
       ctx.revert();
     };
   }, []);

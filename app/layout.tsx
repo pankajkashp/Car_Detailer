@@ -6,6 +6,7 @@ import Footer from "@/components/ui/Footer";
 import MobileCtaBar from "@/components/ui/MobileCtaBar";
 import Navbar from "@/components/ui/Navbar";
 import { brand } from "@/content/site";
+import { siteUrl } from "@/lib/site";
 import { colors } from "@/lib/tokens";
 import "./globals.css";
 
@@ -13,17 +14,22 @@ const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["700",
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const title = `${brand.full} | PPF, Ceramic Coating, Paint Correction`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description: brand.description,
+  applicationName: brand.full,
+  category: "automotive",
+  keywords: ["PPF", "paint protection film", "ceramic coating", "paint correction", "car detailing", "detailing studio", "colour wrap"],
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: false },
   openGraph: {
     title,
     description: brand.description,
     siteName: brand.full,
+    url: "/",
     type: "website",
     locale: "en_IN",
   },
@@ -40,6 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${syne.variable} ${manrope.variable} ${jetbrains.variable}`}>
       <body>
+        <noscript>
+          <style>{"[data-preloader]{display:none}"}</style>
+        </noscript>
         <a
           href="#main"
           className="text-label sr-only z-50 bg-bone px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

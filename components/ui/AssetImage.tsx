@@ -9,15 +9,16 @@ type Props = {
   expected: string;
   sizes: string;
   className?: string;
+  eager?: boolean;
 };
 
-export default function AssetImage({ src, alt, expected, sizes, className = "" }: Props) {
+export default function AssetImage({ src, alt, expected, sizes, className = "", eager = false }: Props) {
   const ref = useRef<HTMLImageElement>(null);
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     const img = ref.current;
-    if (img && img.complete && img.naturalWidth === 0) setMissing(true);
+    if (img && img.loading !== "lazy" && img.complete && img.naturalWidth === 0) setMissing(true);
   }, []);
 
   if (missing) {
@@ -36,6 +37,7 @@ export default function AssetImage({ src, alt, expected, sizes, className = "" }
       alt={alt}
       fill
       sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
       draggable={false}
       onError={() => setMissing(true)}
       className={`object-cover select-none ${className}`}

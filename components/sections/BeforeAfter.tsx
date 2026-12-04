@@ -112,6 +112,7 @@ export default function BeforeAfter() {
           className="relative mt-16 aspect-[4/5] w-full touch-pan-y overflow-hidden rounded-sm border border-line bg-graphite select-none md:aspect-video md:cursor-ew-resize"
         >
           <AssetImage
+            eager
             src="/img/after.webp"
             alt="Door panel after correction and film, deep mirror gloss"
             expected="raw/s4_before_after/after.png"
@@ -119,6 +120,7 @@ export default function BeforeAfter() {
           />
           <div className="absolute inset-0 [clip-path:inset(0_calc(100%-var(--pos))_0_0)]">
             <AssetImage
+              eager
               src="/img/before.webp"
               alt="The same door panel before, dull with swirl marks and chips"
               expected="raw/s4_before_after/before.png"

@@ -4,24 +4,19 @@ import { useEffect, useId, useState, type FormEvent } from "react";
 import { booking } from "@/content/site";
 import { bookingMessage, whatsappLink, type BookingFields } from "@/lib/contact";
 
-type Mode = "book" | "estimate";
 type Key = keyof BookingFields;
 
 export const SERVICE_EVENT = "ng:service";
 
-const empty: BookingFields = { name: "", phone: "", car: "", size: "", service: "", date: "", notes: "" };
+const empty: BookingFields = { name: "", phone: "", car: "", size: "", service: "", date: "" };
 
-const need: Record<Mode, Key[]> = {
-  book: ["name", "phone", "car", "size", "service"],
-  estimate: ["size", "service"],
-};
+const need: Key[] = ["name", "phone", "car", "size", "service"];
 
 const field =
   "mt-2 h-12 w-full rounded-sm border bg-ink px-4 text-bone placeholder:text-steel transition-colors duration-300 focus:border-bone focus:outline-none";
 
 export default function BookingForm() {
   const id = useId();
-  const [mode, setMode] = useState<Mode>("book");
   const [f, setF] = useState<BookingFields>(empty);
   const [errors, setErrors] = useState<Partial<Record<Key, boolean>>>({});
   const [sent, setSent] = useState(false);
@@ -29,7 +24,6 @@ export default function BookingForm() {
   useEffect(() => {
     const on = (e: Event) => {
       const service = (e as CustomEvent<string>).detail;
-      setMode("book");
       setF((v) => ({ ...v, service }));
     };
     window.addEventListener(SERVICE_EVENT, on);
@@ -41,20 +35,18 @@ export default function BookingForm() {
     if (errors[k]) setErrors((e) => ({ ...e, [k]: false }));
   };
 
-  const shows = (k: Key) => mode === "book" || ["car", "size", "service", "notes"].includes(k);
-  const required = (k: Key) => need[mode].includes(k);
+  const required = (k: Key) => need.includes(k);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const bad = Object.fromEntries(need[mode].map((k) => [k, !f[k]?.trim()])) as Partial<Record<Key, boolean>>;
+    const bad = Object.fromEntries(need.map((k) => [k, !f[k]?.trim()])) as Partial<Record<Key, boolean>>;
     setErrors(bad);
-    const first = need[mode].find((k) => bad[k]);
+    const first = need.find((k) => bad[k]);
     if (first) {
       document.getElementById(`${id}-${first}`)?.focus();
       return;
     }
-    const data = mode === "book" ? f : { ...f, name: "", phone: "", date: "" };
-    window.open(whatsappLink(bookingMessage(mode, data)), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(bookingMessage(f)), "_blank", "noopener,noreferrer");
     setSent(true);
   };
 
@@ -83,48 +75,25 @@ export default function BookingForm() {
 
   return (
     <form noValidate onSubmit={submit} className="rounded-sm border border-line bg-graphite p-5 md:p-8">
-      <div role="radiogroup" aria-label="Request type" className="grid grid-cols-2 gap-px rounded-sm border border-line bg-line">
-        {(["book", "estimate"] as Mode[]).map((m) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={mode === m}
-            onClick={() => {
-              setMode(m);
-              setErrors({});
-              setSent(false);
-            }}
-            className={`text-label h-12 transition-colors duration-300 ${mode === m ? "bg-ink text-bone" : "bg-graphite text-steel hover:text-bone"}`}
-          >
-            {booking.modes[m]}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {shows("name") && (
-          <label className="block">
-            {label("name")}
-            <input {...aria("name")} autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} className={`${field} ${border("name")}`} />
-            {err("name")}
-          </label>
-        )}
-        {shows("phone") && (
-          <label className="block">
-            {label("phone")}
-            <input
-              {...aria("phone")}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              value={f.phone}
-              onChange={(e) => set("phone", e.target.value)}
-              className={`${field} ${border("phone")}`}
-            />
-            {err("phone")}
-          </label>
-        )}
+      <div className="grid gap-6 md:grid-cols-2">
+        <label className="block">
+          {label("name")}
+          <input {...aria("name")} autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} className={`${field} ${border("name")}`} />
+          {err("name")}
+        </label>
+        <label className="block">
+          {label("phone")}
+          <input
+            {...aria("phone")}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={f.phone}
+            onChange={(e) => set("phone", e.target.value)}
+            className={`${field} ${border("phone")}`}
+          />
+          {err("phone")}
+        </label>
         <label className="block md:col-span-2">
           {label("car")}
           <input
@@ -175,27 +144,15 @@ export default function BookingForm() {
           </select>
           {err("service")}
         </label>
-        {shows("date") && (
-          <label className="block">
-            {label("date")}
-            <input {...aria("date")} type="date" value={f.date} onChange={(e) => set("date", e.target.value)} className={`${field} ${border("date")} [color-scheme:dark]`} />
-          </label>
-        )}
-        <label className="block md:col-span-2">
-          {label("notes")}
-          <textarea
-            {...aria("notes")}
-            rows={3}
-            value={f.notes}
-            onChange={(e) => set("notes", e.target.value)}
-            className={`${field} ${border("notes")} h-auto py-3`}
-          />
+        <label className="block">
+          {label("date")}
+          <input {...aria("date")} type="date" value={f.date} onChange={(e) => set("date", e.target.value)} className={`${field} ${border("date")} [color-scheme:dark]`} />
         </label>
       </div>
 
       <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <button type="submit" className="text-label inline-flex h-12 items-center justify-center rounded-sm bg-signal px-6 font-medium text-ink">
-          {booking.submit[mode]}
+          {booking.submit}
         </button>
         <p aria-live="polite" className="max-w-sm text-steel">
           {sent ? booking.sent : null}

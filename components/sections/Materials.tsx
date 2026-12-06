@@ -9,7 +9,7 @@ import { prefersReducedMotion } from "@/lib/frames";
 
 const items = materials.items;
 const finishes = Array.from(new Set(items.map((m) => m.finish)));
-const finishName: Record<string, string> = { ppf: "Clear gloss film", wrap: "Satin and colour film", ceramic: "Ceramic coat" };
+const finishName: Record<string, string> = { ppf: "Clear gloss film", mate_ppf: "Matte film", color_ppf: "Colour film", ceramic: "Ceramic coat" };
 
 function Lens() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -201,6 +201,41 @@ export default function Materials() {
               <Lens />
             </div>
           </div>
+        </div>
+
+        <div className="mt-20">
+          <h3 className="text-h3 text-bone">{materials.compare.title}</h3>
+          <div className="mt-8 overflow-x-auto rounded-sm border border-line" tabIndex={0} role="region" aria-label={materials.compare.title}>
+            <table className="w-full min-w-[720px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="text-label sticky left-0 bg-ink px-5 py-4 text-steel">
+                    <span className="sr-only">What it does</span>
+                  </th>
+                  {materials.compare.cols.map((c) => (
+                    <th key={c} scope="col" className="text-label px-5 py-4 font-normal text-bone">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {materials.compare.rows.map((r) => (
+                  <tr key={r.label} className="border-b border-line last:border-0">
+                    <th scope="row" className="text-label sticky left-0 bg-ink px-5 py-4 font-normal text-steel">
+                      {r.label}
+                    </th>
+                    {r.values.map((v, i) => (
+                      <td key={materials.compare.cols[i]} className={`px-5 py-4 ${v === "No" || v === "Very little" ? "text-steel" : "text-bone"}`}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 max-w-2xl text-steel">{materials.compare.note}</p>
         </div>
       </div>
     </section>

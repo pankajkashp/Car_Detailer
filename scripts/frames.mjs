@@ -32,7 +32,7 @@ const DEFAULT_COUNT = 48;
 const TRIM = { hood: 4.9, bumper: 5.35, headlights: 5.35, mirrors: 5.35, doors: 5.35, roof: 5.6, explode: 5.35, studio_tour_1: 5.35 };
 const MOBILE_FROM_DESKTOP = new Set(["hood", "bumper", "headlights", "mirrors", "doors", "roof", "rear", "explode", "apply", "studio_tour_1", "studio_tour_2"]);
 
-const STILLS = /^(wheel|before|after|studio_(ceramic|ppf|wrap)|process_0[1-5]|car_hero)$/;
+const STILLS = /^(wheel|before|after|studio_(ceramic|ppf|wrap|mate_ppf|color_ppf)|process_0[1-5]|car_hero)$/;
 const SKIP_VIDEOS = new Set(["studio_bare", "studio_ceramic", "studio_ppf", "studio_wrap"]);
 const STILL_WIDTH = { wheel: 640, default: 1600 };
 

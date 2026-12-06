@@ -3,7 +3,6 @@ import BeforeAfter from "@/components/sections/BeforeAfter";
 import Booking from "@/components/sections/Booking";
 import Faq from "@/components/sections/Faq";
 import JsonLd from "@/components/ui/JsonLd";
-import Location from "@/components/sections/Location";
 import Materials from "@/components/sections/Materials";
 import Packages from "@/components/sections/Packages";
 import Parts from "@/components/sections/Parts";
@@ -23,7 +22,6 @@ export default function Home() {
       <Packages />
       <Booking />
       <Faq />
-      <Location />
     </>
   );
 }

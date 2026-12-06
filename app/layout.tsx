@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope, Syne } from "next/font/google";
+import ChatWidget from "@/components/chat/ChatWidget";
 import Preloader from "@/components/motion/Preloader";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Footer from "@/components/ui/Footer";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <MobileCtaBar />
+        <ChatWidget />
       </body>
     </html>
   );

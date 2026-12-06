@@ -42,3 +42,8 @@ next-env.d.ts
 
 # raw source assets (not deployed)
 /raw/
+
+# Environment variables
+.env
+.env.*
+!.env.example

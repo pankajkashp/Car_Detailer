@@ -16,20 +16,14 @@ export type BookingFields = {
   size: string;
   service: string;
   date?: string;
-  notes?: string;
 };
 
-export function bookingMessage(mode: "book" | "estimate", f: BookingFields) {
-  const head =
-    mode === "book"
-      ? "Hi, I would like to book an inspection."
-      : "Hi, I would like a price estimate.";
-  const lines = [head];
+export function bookingMessage(f: BookingFields) {
+  const lines = ["Hi, I would like to book an inspection."];
   if (f.name) lines.push(`Name: ${f.name}`);
   if (f.phone) lines.push(`Phone: ${f.phone}`);
   lines.push(`Car: ${f.car || "Not given"} (${f.size})`);
   lines.push(`Service: ${f.service}`);
   if (f.date) lines.push(`Preferred date: ${f.date}`);
-  if (f.notes) lines.push(`Notes: ${f.notes}`);
   return lines.join("\n");
 }

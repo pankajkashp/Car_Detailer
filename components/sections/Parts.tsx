@@ -224,7 +224,7 @@ export default function Parts() {
             ))}
           </div>
 
-          <div className="relative min-h-0 flex-1 overflow-hidden [@media(max-height:700px)]:max-lg:hidden lg:absolute lg:bottom-28 lg:left-(--gutter) lg:h-[320px] lg:w-[280px] lg:flex-none">
+          <div className="relative min-h-0 flex-1 overflow-hidden [@media(max-height:700px)]:max-lg:hidden lg:absolute lg:bottom-28 lg:left-(--gutter) lg:h-[380px] lg:w-[340px] lg:flex-none">
             {parts.map((p, i) => (
               <div key={p.id} className="absolute inset-x-0 top-0 overflow-hidden lg:top-auto lg:bottom-0">
                 <div data-spec>

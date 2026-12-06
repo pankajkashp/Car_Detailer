@@ -53,7 +53,7 @@ Rules:
 
 ### Spec box (S2)
 - Desktop: clear-film panel over the car (bone 4% fill, backdrop blur, bone 15% hairline, a light sheen line on top and one light sweep when it enters). It reads as a layer of film, the only glass surface on the site. Bottom-left, above the rail. Mobile: graphite panel
-- 1px border, 2px radius, 280px wide desktop, full width mobile
+- 1px border, 2px radius, 340px wide desktop, full width mobile
 - Header row: part index "03 / 07" in steel mono, part name in bone mono
 - Rows: label left (steel mono 0.75rem), value right (bone mono 0.875rem), 1px line divider between rows
 - Placeholder values shown in steel inside square brackets until filled

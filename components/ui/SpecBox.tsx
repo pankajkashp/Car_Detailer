@@ -16,7 +16,7 @@ export default function SpecBox({ index, total, name, rows, className = "", comp
   const edge = film ? "lg:border-bone/10" : "";
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-sm border border-line bg-graphite lg:max-w-[280px] ${
+      className={`relative w-full overflow-hidden rounded-sm border border-line bg-graphite lg:max-w-[340px] ${
         film ? "lg:border-bone/15 lg:bg-bone/[0.04] lg:backdrop-blur-xl lg:backdrop-saturate-150" : ""
       } ${className}`}
     >

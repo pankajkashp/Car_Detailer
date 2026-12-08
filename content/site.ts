@@ -292,6 +292,10 @@ export const faq = [
 
 export const footer = {
   legal: "All business details on this site are placeholders until confirmed.",
+  credit: {
+    prefix: "Crafted and developed by",
+    name: "Pankaj",
+  },
   links: [
     { label: "Instagram", href: contact.instagram },
     { label: "WhatsApp", href: `https://wa.me/${contact.whatsapp}` },

@@ -37,9 +37,12 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="wrap flex flex-col gap-2 border-t border-line py-6 md:flex-row md:justify-between">
+      <div className="wrap flex flex-col gap-2 border-t border-line py-6 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">
         <p className="text-label text-steel">
           © {brand.year} {brand.full}
+        </p>
+        <p className="text-label text-steel">
+          {footer.credit.prefix} <span className="text-bone">{footer.credit.name}</span>
         </p>
         <p className="text-label text-steel">{footer.legal}</p>
       </div>
